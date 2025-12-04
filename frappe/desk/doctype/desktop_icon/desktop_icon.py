@@ -238,6 +238,11 @@ def get_desktop_icons(user=None, bootinfo=None):
 		user_icons = [
 			s for s in permitted_icons if not s.parent_icon or s.parent_icon in permitted_parent_labels
 		]
+		
+
+		if "Employee" in frappe.get_roles() and "Administrator" not in frappe.get_roles():
+
+			user_icons=list(filter(lambda x: x.label in ["Leaves","Frappe HR"], user_icons))
 
 		frappe.cache.hset("desktop_icons", user, user_icons)
 	return user_icons

@@ -67,7 +67,10 @@ def get_permission_query_conditions(user):
 
 
 def has_permission(doc, user):
-	return bool(doc.public or doc.owner == user)
+	if user == "Administrator":
+		return True
+	else:
+		return False
 
 
 def get_unseen_notes():

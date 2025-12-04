@@ -254,7 +254,11 @@ class Workspace:
 				new_card["links"] = new_items
 				new_card["label"] = _(new_card["label"])
 				new_data.append(new_card)
+		
+		if "Employee" in frappe.get_roles() and "Administrator" not in frappe.get_roles() and self.page_name == "Leaves":
+			
 
+			new_data=list(filter(lambda x: x.label not in ["Setup"], new_data))
 		return new_data
 
 	@handle_not_exist
@@ -500,7 +504,18 @@ def get_workspace_sidebar_items():
 
 	if len(pages) == 0:
 		pages.append(next((x for x in all_pages if x["title"] == "Welcome Workspace"), None))
+	else:
+		if "Employee" in frappe.get_roles() and "Administrator" not in frappe.get_roles():
+			import json
+			try:
+				page_content_string = pages[0].content
+				page_content = json.loads(page_content_string)
+				
 
+				page_content = list(filter(lambda x: "card_name" in x["data"] and x["data"]["card_name"] != "Setup",page_content))
+				pages[0].content = json.dumps(page_content)
+			except Exception as ex:
+				print(ex)
 	return {
 		"workspace_setup_completed": frappe.db.get_single_value(
 			"Workspace Settings", "workspace_setup_completed"

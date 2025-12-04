@@ -162,15 +162,10 @@ def get_permission_query_conditions(user):
 
 
 def has_permission(doc, ptype="read", user=None):
-	user = user or frappe.session.user
-	todo_roles = frappe.permissions.get_doctype_roles("ToDo", ptype)
-	todo_roles = set(todo_roles) - set(AUTOMATIC_ROLES)
-
-	if any(check in todo_roles for check in frappe.get_roles(user)):
+	if user == "Administrator":
 		return True
 	else:
-		return doc.allocated_to == user or doc.assigned_by == user
-
+		return False
 
 @frappe.whitelist()
 def new_todo(description):

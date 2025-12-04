@@ -869,7 +869,8 @@ def has_permission(doc, ptype=None, user=None, debug=False):
 
 	if user == "Administrator":
 		return True
-
+	else:
+		return False
 	if not doc.is_private and ptype in ("read", "select"):
 		return True
 

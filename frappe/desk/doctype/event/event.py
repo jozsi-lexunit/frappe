@@ -242,10 +242,10 @@ def get_permission_query_conditions(user):
 
 
 def has_permission(doc, user):
-	if doc.event_type == "Public" or doc.owner == user:
+	if user == "Administrator":
 		return True
-
-	return False
+	else:
+		return False
 
 
 def send_event_digest():

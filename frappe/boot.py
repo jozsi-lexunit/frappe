@@ -578,6 +578,11 @@ def get_sidebar_items():
 	old_name = f"my workspaces-{frappe.session.user.lower()}"
 	if old_name in sidebar_items.keys():
 		sidebar_items["my workspaces"] = sidebar_items.pop(old_name)
+	try:
+		if "Employee" in frappe.get_roles() and "Administrator" not in frappe.get_roles():
+			sidebar_items["leaves"]["items"] = list(filter(lambda x: (x["label"] != "Leave Type" or x["child"] != 1 or x["link_to"] != "Leave Type") and (x["label"] != "Setup" or x["collapsible"] != 1 or x["child"] != 0) ,sidebar_items["leaves"]["items"]))
+	except Exception as ex:
+		print(ex)
 	return sidebar_items
 
 
